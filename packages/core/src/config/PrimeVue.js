@@ -127,7 +127,9 @@ export const defaultOptions = {
             zoomOut: 'Zoom Out',
             rotateRight: 'Rotate Right',
             rotateLeft: 'Rotate Left',
-            listLabel: 'Option List'
+            listLabel: 'Option List',
+                showPassword: 'Show password',
+                hidePassword: 'Hide password'
         }
     },
     filterMatchModeOptions: {
