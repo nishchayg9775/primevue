@@ -33,10 +33,10 @@
         />
         <!-- TODO: hideicon and showicon slots are deprecated since v4.0-->
         <slot v-if="toggleMask && unmasked" :name="$slots.maskicon ? 'maskicon' : 'hideicon'" :toggleCallback="onMaskToggle" :class="[cx('maskIcon'), maskIcon]" v-bind="ptm('maskIcon')">
-            <component :is="maskIcon ? 'i' : 'EyeSlashIcon'" :class="[cx('maskIcon'), maskIcon]" @click="onMaskToggle" v-bind="ptm('maskIcon')" />
+            <component :is="maskIcon ? 'i' : 'EyeSlashIcon'" :class="[cx('maskIcon'), maskIcon]" role="button" :tabindex="disabled ? -1 : 0" :aria-label="$primevue.config.locale.aria?.hidePassword || 'Hide password'" :aria-disabled="disabled || undefined" @click="onMaskToggle" @keydown="onMaskToggleKeyDown" @keyup="onMaskToggleKeyUp" v-bind="ptm('maskIcon')" />
         </slot>
         <slot v-if="toggleMask && !unmasked" :name="$slots.unmaskicon ? 'unmaskicon' : 'showicon'" :toggleCallback="onMaskToggle" :class="[cx('unmaskIcon')]" v-bind="ptm('unmaskIcon')">
-            <component :is="unmaskIcon ? 'i' : 'EyeIcon'" :class="[cx('unmaskIcon'), unmaskIcon]" @click="onMaskToggle" v-bind="ptm('unmaskIcon')" />
+            <component :is="unmaskIcon ? 'i' : 'EyeIcon'" :class="[cx('unmaskIcon'), unmaskIcon]" role="button" :tabindex="disabled ? -1 : 0" :aria-label="$primevue.config.locale.aria?.showPassword || 'Show password'" :aria-disabled="disabled || undefined" @click="onMaskToggle" @keydown="onMaskToggleKeyDown" @keyup="onMaskToggleKeyUp" v-bind="ptm('unmaskIcon')" />
         </slot>
         <slot v-if="isClearIconVisible" name="clearicon" :class="cx('clearIcon')" :clearCallback="onClearClick" v-bind="ptm('clearIcon')">
             <TimesIcon :class="[cx('clearIcon')]" @click="onClearClick" v-bind="ptm('clearIcon')" />
@@ -300,7 +300,25 @@ export default {
             this.overlay = el;
         },
         onMaskToggle() {
+            if (this.disabled) {
+                return;
+            }
+
             this.unmasked = !this.unmasked;
+        },
+        onMaskToggleKeyDown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                this.onMaskToggle();
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                event.preventDefault();
+            }
+        },
+        onMaskToggleKeyUp(event) {
+            if (event.key === ' ' || event.key === 'Spacebar') {
+                event.preventDefault();
+                this.onMaskToggle();
+            }
         },
         onClearClick(event) {
             this.writeValue(null, {});
