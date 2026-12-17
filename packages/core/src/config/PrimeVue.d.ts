@@ -80,6 +80,8 @@ export interface PrimeVueLocaleAriaOptions {
     rotateRight?: string;
     rotateLeft?: string;
     listLabel?: string;
+    showPassword?: string;
+    hidePassword?: string;
 }
 
 export interface PrimeVueLocaleOptions {
