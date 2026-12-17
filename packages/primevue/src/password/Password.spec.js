@@ -52,4 +52,29 @@ describe('Password.vue', () => {
         expect(wrapper.find('.p-password-toggle-mask-icon.p-password-unmask-icon').exists()).toBe(false);
         expect(wrapper.find('.p-password-toggle-mask-icon.p-password-mask-icon').exists()).toBe(true);
     });
+
+    it('should toggle mask with keyboard', async () => {
+        await wrapper.setProps({ toggleMask: true });
+
+        let toggle = wrapper.find('.p-password-toggle-mask-icon.p-password-unmask-icon');
+
+        expect(toggle.attributes('role')).toBe('button');
+        expect(toggle.attributes('tabindex')).toBe('0');
+        expect(toggle.attributes('aria-label')).toBe('Show password');
+
+        await toggle.trigger('keydown', { key: 'Enter' });
+
+        toggle = wrapper.find('.p-password-toggle-mask-icon.p-password-mask-icon');
+
+        expect(toggle.exists()).toBe(true);
+        expect(toggle.attributes('aria-label')).toBe('Hide password');
+
+        await toggle.trigger('keydown', { key: ' ' });
+
+        expect(wrapper.find('.p-password-toggle-mask-icon.p-password-mask-icon').exists()).toBe(true);
+
+        await toggle.trigger('keyup', { key: ' ' });
+
+        expect(wrapper.find('.p-password-toggle-mask-icon.p-password-unmask-icon').exists()).toBe(true);
+    });
 });
