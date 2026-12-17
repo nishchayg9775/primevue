@@ -478,7 +478,8 @@ export default {
         },
         updateValue(updateModel = true) {
             if (this.$el) {
-                if (this.d_value == null) {
+                if (this.d_value == null || this.d_value === '') {
+                    this.clearBuffer(0, this.len);
                     this.$el.value = '';
                     updateModel && this.updateModelValue('');
                 } else {
